@@ -10,17 +10,23 @@ on:
   repository_dispatch:
     types: [module-released]
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read   # las escrituras las hace la App
 jobs:
   bump:
     runs-on: ubuntu-latest
     steps:
+      # Token temporal (1 h) de la GitHub App poc-bump-bot: los PRs que abre SÍ disparan check-locks
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ vars.BUMP_APP_ID }}
+          private-key: ${{ secrets.BUMP_APP_KEY }}
+          repositories: poc-procesos
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           ref: master
-          token: ${{ secrets.BUMP_TOKEN || github.token }}
+          token: ${{ steps.app.outputs.token }}
       - uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/poc-modulos
@@ -29,7 +35,7 @@ jobs:
       - name: Actualizar consumidores y abrir PR
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.BUMP_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           IN_MODULE: ${{ inputs.module || github.event.client_payload.module }}
           IN_VERSION: ${{ inputs.version || github.event.client_payload.version }}
           IN_AREA: ${{ inputs.area || github.event.client_payload.area }}
@@ -39,7 +45,7 @@ jobs:
           Add-Content .git/info/exclude '_modulos/'
           $suffix = if ($area) { "-$area" } else { '' }
           $branch = "bump/$m-$v$suffix"
-          git config user.name 'poc-bump'; git config user.email 'poc-bump@users.noreply.github.com'
+          git config user.name 'poc-bump-bot[bot]'; git config user.email 'poc-bump-bot[bot]@users.noreply.github.com'
           git switch -c $branch
           $report = Join-Path $env:RUNNER_TEMP 'report.md'
           ./.github/scripts/Update-ModuleConsumers.ps1 -Module $m -Version $v -Area $area -SourceRepo _modulos -Report $report
