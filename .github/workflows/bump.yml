@@ -1,0 +1,49 @@
+name: bump-module
+# Modelo B (dos repos): vive en poc-procesos y lee poc-modulos (público). Se lanza a mano o por repository_dispatch
+# desde poc-modulos (esto último exige un token con acceso a poc-procesos).
+on:
+  workflow_dispatch:
+    inputs:
+      module: { description: 'Módulo (M_ALFA, UTILITIES…)', required: true }
+      version: { description: 'Versión (1.3.0)', required: true }
+      area: { description: 'Solo esta área (opcional)', required: false, default: '' }
+  repository_dispatch:
+    types: [module-released]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: master
+          token: ${{ secrets.BUMP_TOKEN || github.token }}
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ github.repository_owner }}/poc-modulos
+          path: _modulos
+          fetch-depth: 0
+      - name: Actualizar consumidores y abrir PR
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.BUMP_TOKEN || github.token }}
+          IN_MODULE: ${{ inputs.module || github.event.client_payload.module }}
+          IN_VERSION: ${{ inputs.version || github.event.client_payload.version }}
+          IN_AREA: ${{ inputs.area || github.event.client_payload.area }}
+        run: |
+          $m = $env:IN_MODULE; $v = $env:IN_VERSION; $area = $env:IN_AREA
+          if ($m -notmatch '^[A-Z0-9_]+$' -or $v -notmatch '^\d+\.\d+\.\d+$') { throw "módulo/versión no válidos: $m $v" }
+          Add-Content .git/info/exclude '_modulos/'
+          $suffix = if ($area) { "-$area" } else { '' }
+          $branch = "bump/$m-$v$suffix"
+          git config user.name 'poc-bump'; git config user.email 'poc-bump@users.noreply.github.com'
+          git switch -c $branch
+          $report = Join-Path $env:RUNNER_TEMP 'report.md'
+          ./.github/scripts/Update-ModuleConsumers.ps1 -Module $m -Version $v -Area $area -SourceRepo _modulos -Report $report
+          if (-not (git status --porcelain)) { 'Sin consumidores que actualizar'; exit 0 }
+          git add -A; git commit -q -m "Actualiza $m a v$v$suffix"
+          git push -u origin $branch
+          gh pr create --base master --head $branch --title "Actualiza $m a v$v$suffix" --body-file $report
