@@ -1,0 +1,37 @@
+{
+  "step": "BBB_103_0100_VALIDACION",
+  "modules": [
+    {
+      "name": "M_ALFA",
+      "version": "1.2.0",
+      "target": "Modules/M_ALFA",
+      "path": "M_ALFA",
+      "commit": "df912375343b8afbcf30358181b05076e6f3fb72",
+      "tree": "80fd03b85a0059d51c4edbbd290a87ed9ad00921"
+    },
+    {
+      "name": "M_DELTA",
+      "version": "1.0.0",
+      "target": "Modules/M_DELTA",
+      "path": "M_DELTA",
+      "commit": "23b2ab42715e22a4202479363700b435116ae5b5",
+      "tree": "3e92bc308a3e7a093af47661c34fc92f5d21b200"
+    },
+    {
+      "name": "M_EPSILON",
+      "version": "1.0.0",
+      "target": "Modules/M_EPSILON",
+      "path": "M_EPSILON",
+      "commit": "9898bf01e04c0c36e56aadae04f191da45c67fe7",
+      "tree": "7c2b0b921a0e14f773ef42bd41d59b7df9adddee"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "2.0.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "50a4a7e0a404092ab33408cd78b86e98b6287466",
+      "tree": "c55e34e2569c31aac17f746257bf6e3393ec7ff0"
+    }
+  ]
+}

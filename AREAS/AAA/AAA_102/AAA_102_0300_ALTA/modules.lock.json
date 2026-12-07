@@ -1,0 +1,13 @@
+{
+  "step": "AAA_102_0300_ALTA",
+  "modules": [
+    {
+      "name": "UTILITIES",
+      "version": "2.0.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "50a4a7e0a404092ab33408cd78b86e98b6287466",
+      "tree": "c55e34e2569c31aac17f746257bf6e3393ec7ff0"
+    }
+  ]
+}

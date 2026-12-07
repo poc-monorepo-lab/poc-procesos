@@ -1,0 +1,29 @@
+{
+  "step": "BBB_101_0200_ALTA",
+  "modules": [
+    {
+      "name": "M_ALFA",
+      "version": "1.2.0",
+      "target": "Modules/M_ALFA",
+      "path": "M_ALFA",
+      "commit": "df912375343b8afbcf30358181b05076e6f3fb72",
+      "tree": "80fd03b85a0059d51c4edbbd290a87ed9ad00921"
+    },
+    {
+      "name": "M_GAMMA",
+      "version": "1.2.0",
+      "target": "Modules/M_GAMMA",
+      "path": "M_GAMMA",
+      "commit": "69d6d763de6dae202872e34b9818256ab23f337e",
+      "tree": "fa982cd53a9cbbb6adcf644671c94b87674c34b2"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "2.0.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "50a4a7e0a404092ab33408cd78b86e98b6287466",
+      "tree": "c55e34e2569c31aac17f746257bf6e3393ec7ff0"
+    }
+  ]
+}

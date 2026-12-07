@@ -1,0 +1,29 @@
+{
+  "step": "BBB_101_0100_CIERRE",
+  "modules": [
+    {
+      "name": "M_ALFA",
+      "version": "1.2.0",
+      "target": "Modules/M_ALFA",
+      "path": "M_ALFA",
+      "commit": "df912375343b8afbcf30358181b05076e6f3fb72",
+      "tree": "80fd03b85a0059d51c4edbbd290a87ed9ad00921"
+    },
+    {
+      "name": "M_BETA",
+      "version": "1.1.0",
+      "target": "Modules/M_BETA",
+      "path": "M_BETA",
+      "commit": "f12c9b3ff318aec6f6c39a3034ab9cda0ff6e5f4",
+      "tree": "5b80a814ff05c57a1edbcb006adc91b47196b90b"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "1.0.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "15a23c3e24db1160be74f832bb8757b5e2c30e4a",
+      "tree": "577f277f6ac0a7f1136f69303792a35b73be9d38"
+    }
+  ]
+}

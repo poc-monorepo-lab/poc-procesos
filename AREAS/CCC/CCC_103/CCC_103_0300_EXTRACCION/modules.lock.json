@@ -1,0 +1,37 @@
+{
+  "step": "CCC_103_0300_EXTRACCION",
+  "modules": [
+    {
+      "name": "M_BETA",
+      "version": "1.2.0",
+      "target": "Modules/M_BETA",
+      "path": "M_BETA",
+      "commit": "91cb134c70fd625b98bd434e2b08484b1bb27736",
+      "tree": "82478cbe23914c82d186791e0f0a17f6b57d8b3c"
+    },
+    {
+      "name": "M_DELTA",
+      "version": "1.3.0",
+      "target": "Modules/M_DELTA",
+      "path": "M_DELTA",
+      "commit": "3054adc9baa908ebbab1ea6842770429f5a1f8f5",
+      "tree": "be555d9ee1a4a0b9b90bcab7e182bde8d7174995"
+    },
+    {
+      "name": "M_ZETA",
+      "version": "1.2.0",
+      "target": "Modules/M_ZETA",
+      "path": "M_ZETA",
+      "commit": "f2b14d9fa0f24981bfa7af977c15132c0fbc4f39",
+      "tree": "45a624ef9fac61bf42af471891a13bb3be61b0f6"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "1.0.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "15a23c3e24db1160be74f832bb8757b5e2c30e4a",
+      "tree": "577f277f6ac0a7f1136f69303792a35b73be9d38"
+    }
+  ]
+}

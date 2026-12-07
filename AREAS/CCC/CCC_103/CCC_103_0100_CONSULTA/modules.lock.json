@@ -1,0 +1,37 @@
+{
+  "step": "CCC_103_0100_CONSULTA",
+  "modules": [
+    {
+      "name": "M_ALFA",
+      "version": "1.2.0",
+      "target": "Modules/M_ALFA",
+      "path": "M_ALFA",
+      "commit": "df912375343b8afbcf30358181b05076e6f3fb72",
+      "tree": "80fd03b85a0059d51c4edbbd290a87ed9ad00921"
+    },
+    {
+      "name": "M_GAMMA",
+      "version": "1.2.0",
+      "target": "Modules/M_GAMMA",
+      "path": "M_GAMMA",
+      "commit": "69d6d763de6dae202872e34b9818256ab23f337e",
+      "tree": "fa982cd53a9cbbb6adcf644671c94b87674c34b2"
+    },
+    {
+      "name": "M_BETA",
+      "version": "1.1.0",
+      "target": "Modules/M_BETA",
+      "path": "M_BETA",
+      "commit": "f12c9b3ff318aec6f6c39a3034ab9cda0ff6e5f4",
+      "tree": "5b80a814ff05c57a1edbcb006adc91b47196b90b"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "2.1.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "cfdce36fa027bd28fc7c24940aeeec5c43771641",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
+    }
+  ]
+}

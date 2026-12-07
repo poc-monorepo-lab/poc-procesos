@@ -1,0 +1,13 @@
+{
+  "step": "AAA_101_0300_VALIDACION",
+  "modules": [
+    {
+      "name": "UTILITIES",
+      "version": "2.1.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "cfdce36fa027bd28fc7c24940aeeec5c43771641",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "step": "AAA_103_0100_CONSULTA",
+  "modules": [
+    {
+      "name": "M_GAMMA",
+      "version": "1.2.0",
+      "target": "Modules/M_GAMMA",
+      "path": "M_GAMMA",
+      "commit": "69d6d763de6dae202872e34b9818256ab23f337e",
+      "tree": "fa982cd53a9cbbb6adcf644671c94b87674c34b2"
+    },
+    {
+      "name": "UTILITIES",
+      "version": "1.0.0",
+      "target": "Utilities",
+      "path": "UTILITIES",
+      "commit": "15a23c3e24db1160be74f832bb8757b5e2c30e4a",
+      "tree": "577f277f6ac0a7f1136f69303792a35b73be9d38"
+    }
+  ]
+}
