@@ -19,11 +19,11 @@
     },
     {
       "name": "UTILITIES",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "target": "Utilities",
       "path": "UTILITIES",
-      "commit": "15a23c3e24db1160be74f832bb8757b5e2c30e4a",
-      "tree": "577f277f6ac0a7f1136f69303792a35b73be9d38"
+      "commit": "cfdce36fa027bd28fc7c24940aeeec5c43771641",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
     }
   ]
 }
