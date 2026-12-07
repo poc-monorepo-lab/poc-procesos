@@ -3,11 +3,11 @@
   "modules": [
     {
       "name": "UTILITIES",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "target": "Utilities",
       "path": "UTILITIES",
-      "commit": "50a4a7e0a404092ab33408cd78b86e98b6287466",
-      "tree": "c55e34e2569c31aac17f746257bf6e3393ec7ff0"
+      "commit": "cfdce36fa027bd28fc7c24940aeeec5c43771641",
+      "tree": "5262177c905f22b8f723121ba6dba35771644129"
     }
   ]
 }
